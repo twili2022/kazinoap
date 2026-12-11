@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: taggram
+    runtime: node
+    plan: free
+    buildCommand: echo "no build"
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATA_DIR
+        value: /data   # если подключите Render Disk (платно) — переписка переживёт перезапуски
+      - key: ADMINS
+        value: ""      # через запятую: ваш @username, чтобы видеть вкладку «Админ»
